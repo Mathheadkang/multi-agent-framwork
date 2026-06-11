@@ -1,0 +1,43 @@
+{
+  "contract_type": "data.financial_collection",
+  "description": "Collect financial market data: price history, fundamentals, SEC filings, or indices.",
+  "required": ["tickers", "data_type"],
+  "properties": {
+    "tickers": {
+      "type": "array",
+      "description": "Stock, ETF, crypto, or index symbols (e.g. AAPL, BTC-USD, ^GSPC)",
+      "items": {"type": "string"}
+    },
+    "data_type": {
+      "type": "string",
+      "description": "Type of financial data to collect",
+      "enum": ["price_history", "fundamentals", "filings", "indices"]
+    },
+    "time_range": {
+      "type": "string",
+      "description": "ISO date range 'YYYY-MM-DD/YYYY-MM-DD' or relative string e.g. '1y', '5y'. Default: 1y",
+      "default": "1y"
+    },
+    "source": {
+      "type": "string",
+      "description": "Data source to use",
+      "enum": ["yahoo_finance", "alpha_vantage", "sec_edgar"],
+      "default": "yahoo_finance"
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Output file format",
+      "enum": ["csv", "json", "parquet"],
+      "default": "csv"
+    },
+    "storage_destination": {
+      "type": "string",
+      "description": "File path or storage reference for the output. Optional."
+    },
+    "required_capabilities": {
+      "type": "array",
+      "description": "Capabilities required to execute this contract",
+      "default": ["collect_financial_data"]
+    }
+  }
+}

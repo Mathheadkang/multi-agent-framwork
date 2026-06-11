@@ -1,0 +1,143 @@
+networks:
+  backend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+  data:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.1.0/24
+
+volumes:
+  postgres_data:
+  tailscale_state:
+
+services:
+  # ── Infrastructure ────────────────────────────────────────
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      POSTGRES_DB: ${POSTGRES_DB:-myservices}
+      APP_DB_USER: ${APP_DB_USER:-appuser}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  tailscale:
+    image: tailscale/tailscale:latest
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:?required}
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_EXTRA_ARGS: >-
+        --advertise-routes=172.20.0.0/16
+        --advertise-tags=tag:server
+    volumes:
+      - tailscale_state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+
+  nocodb:
+    image: nocodb/nocodb:latest
+    restart: unless-stopped
+    environment:
+      NC_DB: "pg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?required}@postgres:5432?d=${POSTGRES_DB:-myservices}"
+    networks:
+      - data
+    ports:
+      - "8005:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ── Application Services ──────────────────────────────────
+
+  gateway:
+    image: ghcr.io/${GHCR_OWNER}/my-services-gateway:latest
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      SECRET_KEY: ${GATEWAY_SECRET_KEY:?required}
+      DISCORD_MODE: ${DISCORD_MODE:-gateway}
+      AGENT_URL: http://planner:8002
+    networks:
+      - backend
+
+  workers:
+    image: ghcr.io/${GHCR_OWNER}/my-services-workers:latest
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${APP_DB_USER:-appuser}:${APP_DB_PASSWORD:?required}@postgres:5432/${POSTGRES_DB:-myservices}
+      GATEWAY_URL: http://gateway:8000
+    networks:
+      - backend
+      - data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  planner:
+    image: ghcr.io/${GHCR_OWNER}/my-services-planner:latest
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${APP_DB_USER:-appuser}:${APP_DB_PASSWORD:?required}@postgres:5432/${POSTGRES_DB:-myservices}
+      GATEWAY_URL: http://gateway:8000
+      ORCHESTRATOR_URL: http://orchestrator:8003
+    networks:
+      - backend
+      - data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  orchestrator:
+    image: ghcr.io/${GHCR_OWNER}/my-services-orchestrator:latest
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${APP_DB_USER:-appuser}:${APP_DB_PASSWORD:?required}@postgres:5432/${POSTGRES_DB:-myservices}
+      GATEWAY_URL: http://gateway:8000
+      WORKERS_URL: http://workers:8001
+    networks:
+      - backend
+      - data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  memory:
+    image: ghcr.io/${GHCR_OWNER}/my-services-memory:latest
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${APP_DB_USER:-appuser}:${APP_DB_PASSWORD:?required}@postgres:5432/${POSTGRES_DB:-myservices}
+    networks:
+      - backend
+      - data
+    depends_on:
+      postgres:
+        condition: service_healthy

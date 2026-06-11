@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Base schema for all TaskContracts. Division-specific contracts extend this.",
+  "type": "object",
+  "required": ["contract_type", "task_description"],
+  "properties": {
+    "contract_type": {
+      "type": "string",
+      "description": "Dot-separated path matching the contract file, e.g. 'engineering.feature_task'"
+    },
+    "task_description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable task description passed to the agent"
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Checklist the agent's output must satisfy"
+    },
+    "context": {
+      "type": "object",
+      "description": "Arbitrary context key-value pairs (repo, branch, env vars, etc.)"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Capabilities an agent must have to accept this contract"
+    }
+  }
+}

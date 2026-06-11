@@ -1,0 +1,47 @@
+{
+  "contract_type": "market.social_collection",
+  "description": "Collect posts, comments, and engagement data from social media platforms.",
+  "required": ["sources", "keywords", "time_range"],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "description": "Platforms to collect from: twitter, reddit, hackernews, product_hunt",
+      "items": {"type": "string", "enum": ["twitter", "reddit", "hackernews", "product_hunt"]}
+    },
+    "keywords": {
+      "type": "array",
+      "description": "Search terms, hashtags (prefix #), or subreddit names (prefix r/)",
+      "items": {"type": "string"}
+    },
+    "time_range": {
+      "type": "string",
+      "description": "ISO date range 'YYYY-MM-DD/YYYY-MM-DD' or relative string e.g. '30d', '3m', '1y'"
+    },
+    "min_engagement": {
+      "type": "integer",
+      "description": "Minimum likes/upvotes threshold. Default: 0",
+      "default": 0
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Output file format",
+      "enum": ["jsonl", "csv"],
+      "default": "jsonl"
+    },
+    "schedule": {
+      "type": "string",
+      "description": "Collection schedule",
+      "enum": ["one-time", "daily", "weekly"],
+      "default": "one-time"
+    },
+    "storage_destination": {
+      "type": "string",
+      "description": "File path or storage reference for the output. Optional."
+    },
+    "required_capabilities": {
+      "type": "array",
+      "description": "Capabilities required to execute this contract",
+      "default": ["social_listening"]
+    }
+  }
+}

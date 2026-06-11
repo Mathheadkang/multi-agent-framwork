@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Contract for diagnosing and fixing a bug.",
+  "allOf": [
+    { "$ref": "../base_contract.json" }
+  ],
+  "required": ["contract_type", "task_description", "repository", "bug_report"],
+  "properties": {
+    "contract_type": { "const": "engineering.bug_fix" },
+    "repository": {
+      "type": "string",
+      "description": "Repository where the bug exists"
+    },
+    "bug_report": {
+      "type": "string",
+      "description": "Description of the bug, steps to reproduce, and expected vs actual behavior"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"],
+      "default": "medium"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["write_code", "run_tests"]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "collect-financial",
+  "display_name": "Financial Data Collection",
+  "description": "Collect financial market data: price history, fundamentals, SEC filings, or market indices from Yahoo Finance, Alpha Vantage, or SEC EDGAR.",
+  "goal": "Build a structured financial dataset for analysis, modeling, or reporting",
+  "divisions": ["data"],
+  "hints": {
+    "sources": ["Yahoo Finance (yfinance)", "Alpha Vantage API", "SEC EDGAR"],
+    "data_types": ["price_history", "dividends", "fundamentals", "sec_filings", "indices"],
+    "parameters": ["tickers", "time_range", "source", "output_format"],
+    "output_formats": ["CSV", "JSON", "Parquet"]
+  },
+  "steps": [
+    "List the tickers or symbols to collect (stocks, ETFs, indices, crypto)",
+    "Choose the data type: price history, fundamentals, SEC filings, or indices",
+    "Set the time range for data collection",
+    "Choose the data source: Yahoo Finance, Alpha Vantage, or SEC EDGAR",
+    "Define the output format: CSV, JSON, or Parquet",
+    "Specify the storage destination"
+  ],
+  "acceptance_criteria": [
+    "Ticker list is defined",
+    "Data type and source are specified",
+    "Time range is defined",
+    "Output format and storage destination are confirmed",
+    "Division assignment (data) is confirmed"
+  ]
+}

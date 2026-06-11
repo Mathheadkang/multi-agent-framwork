@@ -1,0 +1,24 @@
+{
+  "title": "Build an MVP",
+  "trigger": "/mvp",
+  "description": "Launch a minimal viable product end-to-end",
+  "goal": "Design, build, and ship an MVP that validates the core value proposition.",
+  "divisions": ["engineering", "sales"],
+  "steps": [
+    "Define the core problem and target user",
+    "Design the minimal feature set",
+    "Set up repository and development environment",
+    "Implement core backend logic",
+    "Implement minimal frontend/UI",
+    "Write basic tests",
+    "Deploy to staging environment",
+    "Prepare launch messaging and outreach",
+    "Gather initial user feedback"
+  ],
+  "acceptance_criteria": [
+    "Core user flow works end-to-end",
+    "Deployed and accessible",
+    "At least 3 potential users contacted"
+  ],
+  "context": "Focus on speed over completeness"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Product Launch",
+  "trigger": "/launch",
+  "description": "Plan and execute a product launch campaign",
+  "goal": "Coordinate a successful product launch with technical and marketing readiness.",
+  "divisions": ["engineering", "sales"],
+  "steps": [
+    "Confirm feature freeze and release branch",
+    "Run full regression tests",
+    "Write release notes",
+    "Prepare landing page / product description",
+    "Draft press release and outreach emails",
+    "Schedule launch date announcement",
+    "Monitor post-launch metrics"
+  ],
+  "acceptance_criteria": [
+    "No critical bugs open",
+    "Outreach sent to at least 10 prospects",
+    "Metrics dashboard set up"
+  ],
+  "context": ""
+}

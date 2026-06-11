@@ -1,0 +1,40 @@
+{
+  "contract_type": "data.corpus_collection",
+  "description": "Download and structure text corpora from open-access sources.",
+  "required": ["source_type", "query"],
+  "properties": {
+    "source_type": {
+      "type": "string",
+      "description": "Open-access source to collect from",
+      "enum": ["gutenberg", "arxiv", "common_crawl", "reddit_archive"]
+    },
+    "query": {
+      "type": "string",
+      "description": "Topic, author name, category, or keyword filter to scope the collection"
+    },
+    "max_items": {
+      "type": "integer",
+      "description": "Maximum number of documents to collect. Default: 1000",
+      "default": 1000
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Output file format",
+      "enum": ["jsonl", "txt", "parquet"],
+      "default": "jsonl"
+    },
+    "language": {
+      "type": "string",
+      "description": "ISO 639-1 language code filter (e.g. 'en', 'fr'). Optional."
+    },
+    "storage_destination": {
+      "type": "string",
+      "description": "File path or storage reference for the output. Optional."
+    },
+    "required_capabilities": {
+      "type": "array",
+      "description": "Capabilities required to execute this contract",
+      "default": ["collect_corpus"]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "contract_type": "data.report_generation",
+  "description": "Generate a structured analytical report from a collected dataset.",
+  "required": ["data_source", "report_type"],
+  "properties": {
+    "data_source": {
+      "type": "string",
+      "description": "File path, storage reference, or description of the input dataset"
+    },
+    "report_type": {
+      "type": "string",
+      "description": "Type of analysis report to generate",
+      "enum": ["summary", "trend_analysis", "competitive", "sentiment"]
+    },
+    "output_format": {
+      "type": "string",
+      "description": "Output format for the report",
+      "enum": ["markdown", "pdf", "html"],
+      "default": "markdown"
+    },
+    "storage_destination": {
+      "type": "string",
+      "description": "File path or storage reference for the report output. Optional."
+    },
+    "required_capabilities": {
+      "type": "array",
+      "description": "Capabilities required to execute this contract",
+      "default": ["generate_report"]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Research Task",
+  "trigger": "/research",
+  "description": "Deep research on a topic with structured output",
+  "goal": "Conduct structured research and produce a summary report.",
+  "divisions": ["engineering"],
+  "steps": [
+    "Clarify the research question and scope",
+    "Survey existing solutions and prior art",
+    "Identify key tradeoffs",
+    "Draft findings summary",
+    "Present recommendations"
+  ],
+  "acceptance_criteria": [
+    "Research question answered",
+    "At least 3 alternatives compared",
+    "Recommendation with rationale provided"
+  ],
+  "context": ""
+}

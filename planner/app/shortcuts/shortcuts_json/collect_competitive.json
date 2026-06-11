@@ -1,0 +1,28 @@
+{
+  "name": "collect-competitive",
+  "display_name": "Competitive Intelligence Collection",
+  "description": "Collect and synthesize competitive intelligence from social media, review platforms, competitor websites, and news sources.",
+  "goal": "Build a structured competitive intelligence dataset covering product features, pricing, customer sentiment, and positioning",
+  "divisions": ["market", "data"],
+  "hints": {
+    "sources": ["Competitor websites", "G2 / Trustpilot / Capterra", "Twitter/X mentions", "Reddit discussions", "Tech news (TechCrunch, HN)"],
+    "parameters": ["competitor_names", "competitor_urls", "aspects", "time_range"],
+    "aspects": ["features", "pricing", "reviews", "news", "social_mentions"],
+    "output_formats": ["Markdown report", "JSON with categorized findings"]
+  },
+  "steps": [
+    "Identify the competitors to track (names and/or URLs)",
+    "Define the aspects to analyze: features, pricing, reviews, news, social mentions",
+    "Set the time range for historical data",
+    "Choose data sources: competitor sites, G2/Trustpilot, Twitter, Reddit, news",
+    "Define the output format: narrative report or structured JSON",
+    "Specify where to store the output"
+  ],
+  "acceptance_criteria": [
+    "Competitor list is defined",
+    "Aspects to analyze are specified",
+    "Data sources and access methods are identified",
+    "Output format and storage are defined",
+    "Division assignment (market + data) is confirmed"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "collect-social-demand",
+  "display_name": "Social Demand Collection",
+  "description": "Collect user demands, needs, and pain points from social media platforms like Twitter/X and Reddit to inform product decisions.",
+  "goal": "Systematically collect and categorize user demand signals from social media",
+  "divisions": ["market", "data"],
+  "hints": {
+    "sources": ["Twitter/X API", "Reddit (PRAW)", "Hacker News API", "Product Hunt"],
+    "parameters": ["keywords", "hashtags", "subreddits", "time_range", "min_engagement"],
+    "output_formats": ["JSONL", "CSV"],
+    "schedules": ["one-time snapshot", "weekly recurring"]
+  },
+  "steps": [
+    "Define the product area, feature, or pain point to track",
+    "Identify target keywords, hashtags, and subreddit communities",
+    "Set the time range for historical collection",
+    "Define minimum engagement threshold (likes/upvotes)",
+    "Specify output schema: raw posts, categorized themes, or sentiment-tagged",
+    "Set collection frequency: one-time snapshot or recurring",
+    "Define storage destination and access method"
+  ],
+  "acceptance_criteria": [
+    "Collection spec is unambiguous enough to execute without further clarification",
+    "Target platforms and access methods are specified",
+    "Keywords/hashtags/subreddits are listed",
+    "Output schema and storage destination are defined",
+    "Collection schedule is confirmed",
+    "Division assignment (market + data) is confirmed"
+  ]
+}

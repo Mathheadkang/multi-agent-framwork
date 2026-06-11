@@ -1,0 +1,27 @@
+{
+  "name": "collect-report",
+  "display_name": "Data Analysis Report",
+  "description": "Generate a structured analytical report from a previously collected dataset: summary, trend analysis, competitive comparison, or sentiment breakdown.",
+  "goal": "Produce a clear, structured analytical report from collected data for stakeholder review",
+  "divisions": ["market"],
+  "hints": {
+    "report_types": ["summary", "trend_analysis", "competitive", "sentiment"],
+    "output_formats": ["Markdown (recommended)", "HTML", "PDF"],
+    "input_types": ["JSONL dataset", "CSV", "Parquet", "description of available data"]
+  },
+  "steps": [
+    "Identify the dataset to analyze (file path, storage reference, or description)",
+    "Choose the report type: summary, trend analysis, competitive, or sentiment",
+    "Define the key questions the report should answer",
+    "Set the output format: Markdown, HTML, or PDF",
+    "Specify the storage destination for the report",
+    "Define the target audience (technical team, executives, investors)"
+  ],
+  "acceptance_criteria": [
+    "Input dataset is identified",
+    "Report type and key questions are defined",
+    "Output format and storage destination are confirmed",
+    "Target audience is specified",
+    "Division assignment (market) is confirmed"
+  ]
+}

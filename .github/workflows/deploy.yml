@@ -1,0 +1,49 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: ["Build & Push Images"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to server
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v2
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          version: latest
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            cd /opt/my_services
+            docker compose pull
+            docker compose up -d --remove-orphans
+            synced=0
+            for attempt in 1 2 3 4 5; do
+              if docker compose exec -T gateway python -m app.tools.sync_discord_commands; then
+                synced=1
+                break
+              fi
+              echo "Discord slash command sync attempt $attempt failed; retrying in 5s..."
+              sleep 5
+            done
+            if [ "$synced" -ne 1 ]; then
+              echo "WARN: Discord slash command sync failed after retries; continuing deploy"
+            fi
+            docker image prune -f
+            echo "Deploy complete at $(date -u)"

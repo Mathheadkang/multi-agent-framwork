@@ -1,0 +1,28 @@
+{
+  "name": "collect-corpus",
+  "display_name": "Text Corpus Collection",
+  "description": "Download and structure text corpora from open-access sources: Project Gutenberg, arXiv, Common Crawl, or Reddit archives.",
+  "goal": "Build a clean, structured text corpus for NLP research, LLM training, or text analysis",
+  "divisions": ["data"],
+  "hints": {
+    "sources": ["Project Gutenberg (Gutendex API)", "arXiv API", "Common Crawl", "Reddit Archive (Pushshift)"],
+    "parameters": ["source_type", "query", "max_items", "language_filter", "output_format"],
+    "output_formats": ["JSONL (one doc per line + metadata)", "TXT", "Parquet"],
+    "dedup_methods": ["URL-based", "title-based", "content hash"]
+  },
+  "steps": [
+    "Choose the source: Gutenberg, arXiv, Common Crawl, or Reddit archive",
+    "Define the topic, author, category, or keyword filter",
+    "Set the maximum number of documents to collect",
+    "Apply language filters if needed",
+    "Choose the output format: JSONL (recommended), TXT, or Parquet",
+    "Specify the storage destination"
+  ],
+  "acceptance_criteria": [
+    "Source type and access method are defined",
+    "Query/filter is specific enough to scope the collection",
+    "Max document count is set",
+    "Output format and storage destination are confirmed",
+    "Division assignment (data) is confirmed"
+  ]
+}

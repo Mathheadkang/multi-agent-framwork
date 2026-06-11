@@ -1,0 +1,22 @@
+{
+  "title": "Build an API",
+  "trigger": "/api",
+  "description": "Design and implement a new API endpoint or service",
+  "goal": "Design, implement, document, and test a new API.",
+  "divisions": ["engineering"],
+  "steps": [
+    "Define API contract (request/response schemas)",
+    "Implement endpoint logic",
+    "Add authentication and authorization",
+    "Write unit and integration tests",
+    "Generate OpenAPI documentation",
+    "Deploy and verify in staging"
+  ],
+  "acceptance_criteria": [
+    "All tests pass",
+    "OpenAPI spec generated",
+    "Authentication works correctly",
+    "No sensitive data exposed"
+  ],
+  "context": ""
+}

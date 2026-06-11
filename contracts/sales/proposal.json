@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Contract for drafting a sales proposal or pitch deck outline.",
+  "allOf": [
+    { "$ref": "../base_contract.json" }
+  ],
+  "required": ["contract_type", "task_description", "prospect_name", "product_or_service"],
+  "properties": {
+    "contract_type": { "const": "sales.proposal" },
+    "prospect_name": {
+      "type": "string",
+      "description": "Name of the prospect company or individual"
+    },
+    "product_or_service": {
+      "type": "string",
+      "description": "What is being sold"
+    },
+    "deal_size": {
+      "type": "string",
+      "description": "Approximate deal size (optional)"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["write_copy", "research"]
+    }
+  }
+}
